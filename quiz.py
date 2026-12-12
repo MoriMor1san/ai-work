@@ -2,15 +2,30 @@
 
 import csv
 
+import os
+
+import datetime
+
+if not os.path.exists("quiz_log.csv"):
+      with open("quiz_log.csv","a",encoding="utf-8",newline="") as f:
+            writer=csv.writer(f)
+            writer.writerow(["date","word","meaning","source","result"])
+
+      
 wrong_words= {"reference":"(名)推薦，照会，参照,(動)言及する","inspection":"(名)点検，検査，視察","anticipate":"(動)予想する，予期する","suspend":"(動)一時停止する，つるす","certificate":"(名)証明書，免許状，終了証"}
 score = 0
+
+
 for word in wrong_words:
     print(word)
     input("Enterキーを押して意味を確認する")
-    print(wrong_words[word])
+
+    meaning=wrong_words[word]
+
+    print(meaning)
     choice = input("わかりましたか？(y/n)")
 
-    date = "2026-12-11"
+    date=str(datetime.date.today())
     source = "単語帳"
     
     if choice == "y":
@@ -24,14 +39,20 @@ for word in wrong_words:
         result = "miss"
         print("不正解です！")
 
-    print(date,word,wrong_words[word],source,result)
+    #print(date,word,meaning,source,result)
 
     with open("quiz_log.csv","a",encoding="utf-8",newline="") as f:
           writer=csv.writer(f)
-          writer.writerow([date,word,wrong_words[word],source,result])
+          writer.writerow([date,word,meaning,source,result])
 
 
-if score > 0:
-        print(str(score) + "問正解です！")
+input("あなたの結果は～，Enter")
+
+if score == len(wrong_words):
+      print("全問正解です！！！")
+       
+elif score > 0:
+      print(str(score) + "問正解です！")
+
 else:
         print("全問不正解，もう一度頑張ろう！!")
