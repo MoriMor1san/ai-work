@@ -1,4 +1,4 @@
-#"動"=="動詞"，"名"=="名詞","形"=="形容詞","副"=="副詞","前"=="前置詞","接"=="接続詞","感"=="感動詞"
+#"動"=="動詞"，"名"=="名詞","形"=="形容詞","副"=="副詞","前"=="前置詞","接"=="接続詞","感"=="感動詞" "構文"
 
 import csv
 
@@ -12,7 +12,17 @@ if not os.path.exists("quiz_log.csv"):
             writer.writerow(["date","word","meaning","source","result"])
 
       
-wrong_words= {"reference":"(名)推薦，照会，参照,(動)言及する","inspection":"(名)点検，検査，視察","anticipate":"(動)予想する，予期する","suspend":"(動)一時停止する，つるす","certificate":"(名)証明書，免許状，終了証"}
+wrong_words= {}
+
+with open("words.txt","r",encoding="utf-8",) as f:
+      for line in f:
+            line=line.strip()
+            if line == "":
+                  continue
+            word,meaning=line.split("|",1)
+            wrong_words[word]=meaning
+            
+
 score = 0
 
 
